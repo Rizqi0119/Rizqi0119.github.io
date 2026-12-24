@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MySUHU: pantau suhu HP</title>
+<meta name="description" content="Pantau suhu HP saat main game.">
+<meta name="theme-color" content="#151B24">
+<link rel="icon" href="icon.png">
+<link rel="canonical" href="https://rizqi0119.github.io/mysuhu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MySUHU">
+<meta property="og:title" content="MySUHU: pantau suhu HP">
+<meta property="og:description" content="Pantau suhu HP saat main game.">
+<meta property="og:url" content="https://rizqi0119.github.io/mysuhu/">
+<meta property="og:image" content="https://rizqi0119.github.io/mysuhu/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="MySUHU, pantau suhu HP saat main game">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box;margin:0}
+html{color-scheme:dark}
+body{background:#151B24;color:#ECEFF4;font:16px/1.5 system-ui,-apple-system,Roboto,"Segoe UI",sans-serif}
+main,.brand{max-width:480px;margin:0 auto;padding-left:20px;padding-right:20px}
+.brand{display:flex;gap:16px;align-items:center;padding-top:32px;padding-bottom:28px}
+.brand img{width:64px;height:64px;border-radius:15px}
+h1{font-size:30px;line-height:1.15;letter-spacing:-.5px}
+.brand p{color:#C9D0DA}
+.sea{display:block;width:100%;height:84px}
+main{padding-top:28px;padding-bottom:48px}
+h2{font-size:20px;margin-bottom:4px}
+main p{color:#A0AAB8}
+ol{list-style:none;padding:0;margin-top:24px}
+li{display:flex;gap:14px;margin-bottom:24px}
+.n{flex:none;width:30px;height:30px;border-radius:50%;background:#263040;color:#F2A93B;font-weight:700;text-align:center;line-height:30px}
+li div{flex:1;min-width:0}
+h3{font-size:17px;line-height:30px}
+.btn{display:block;margin-top:10px;padding:13px 16px;border-radius:12px;background:#F2A93B;color:#231500;font-weight:700;text-align:center;text-decoration:none}
+.btn.line{background:none;color:#ECEFF4;box-shadow:inset 0 0 0 1.5px #4A586B}
+.btn:focus-visible{outline:3px solid #7DB6FF;outline-offset:3px}
+#public .btn{margin-top:20px}
+[hidden]{display:none}
+</style>
+</head>
+<!-- At the public release: change data-stage="test" to data-stage="public". Nothing else. -->
+<body data-stage="test">
+<header>
+  <div class="brand">
+    <img src="icon.png" alt="" width="64" height="64">
+    <div><h1>MySUHU</h1><p data-en="Watch your phone temperature while gaming">Pantau suhu HP saat main game</p></div>
+  </div>
+  <svg class="sea" viewBox="0 0 360 84" preserveAspectRatio="none" aria-hidden="true"><path d="M0 18Q55 0 120 15T245 16T360 10V84H0Z" fill="#2F80ED"/><path d="M0 34Q70 18 140 32T270 31T360 27V84H0Z" fill="#1F5FBF"/></svg>
+</header>
+<main>
+  <section id="test">
+    <h2 data-en="Still in testing, and you can join">Masih tahap tes, kamu bisa ikut</h2>
+    <p data-en="Use the same Google account as your Play Store.">Pakai akun Google yang sama dengan Play Store.</p>
+    <ol>
+      <li><span class="n">1</span><div><h3 data-en="Join the tester group">Gabung grup penguji</h3>
+        <a class="btn" href="https://groups.google.com/g/cbtmysuhu" target="_blank" rel="noopener" data-en="Open Google Group">Buka Google Group</a></div></li>
+      <li><span class="n">2</span><div><h3 data-en="Become a tester, then install">Jadi penguji, lalu pasang</h3>
+        <p data-en="The Play Store link is on that page.">Link Play Store ada di halaman itu.</p>
+        <a class="btn line" href="https://play.google.com/apps/testing/com.Monitor.MySUHU" target="_blank" rel="noopener" data-en="Open tester page">Buka halaman penguji</a></div></li>
+    </ol>
+  </section>
+  <section id="public" hidden>
+    <h2 data-en="Free on the Play Store">Gratis di Play Store</h2>
+    <p data-en="Temperature and RAM show on top of your game, so you know when your phone starts to heat up.">Suhu dan RAM tampil di atas game, jadi kamu tahu kapan HP mulai panas.</p>
+    <a class="btn" href="https://play.google.com/store/apps/details?id=com.Monitor.MySUHU" data-en="Install from the Play Store">Pasang dari Play Store</a>
+  </section>
+</main>
+<script>
+var pub = document.body.dataset.stage === "public";
+document.getElementById("test").hidden = pub;
+document.getElementById("public").hidden = !pub;
+if (!/^(id|ms|jv|su)/i.test(navigator.language || "id")) {
+  document.documentElement.lang = "en";
+  document.title = "MySUHU: watch your phone temperature";
+  document.querySelectorAll("[data-en]").forEach(function (e) { e.textContent = e.dataset.en; });
+}
+</script>
+</body>
+</html>
